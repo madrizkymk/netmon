@@ -1,0 +1,32 @@
+# Nama stack di Portainer: mamad-netmon
+services:
+  app:
+    build: .
+    container_name: mamad-netmon-app
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8090:8090" # Port harus belum dipakai proyek lain; hapus blok ports ini jika sudah pakai domain/NPM
+      # Catat situs (nanti, setelah karyawan dan tamu diberi tahu): hapus tanda pagar di bawah.
+      # - "514:514/udp"
+    environment:
+      - TZ=Asia/Jakarta
+      - ROUTER_URL=${ROUTER_URL:-10.10.10.1}
+      - ROUTER_USER=${ROUTER_USER:-web-hotspot}
+      - ROUTER_PASS=${ROUTER_PASS:?ROUTER_PASS belum diisi}
+      - WEB_USER=${WEB_USER:-it}
+      - WEB_PASS=${WEB_PASS:?WEB_PASS belum diisi}
+      - WEB_ALLOW=${WEB_ALLOW:-10.10.10.0/24}
+      - PERANGKAT=${PERANGKAT:-}
+    volumes:
+      - mamad-netmon-data:/data
+    networks:
+      - proxy-net
+
+volumes:
+  mamad-netmon-data:
+    name: mamad-netmon-data
+
+networks:
+  proxy-net:
+    external: true
